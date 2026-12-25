@@ -1,0 +1,9 @@
+[project]
+name = "ehdathiyat-alinqath"
+version = "1.0.0"
+description = "Arabic coordinate-plane slingshot learning game"
+dependencies = [
+  "pygame-ce",
+  "arabic-reshaper",
+  "python-bidi"
+]
