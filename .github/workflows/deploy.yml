@@ -2,7 +2,8 @@ name: Build and publish game
 
 on:
   push:
-    branches: [main]
+    branches:
+      - main
   workflow_dispatch:
 
 permissions:
@@ -17,6 +18,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - name: Get source
         uses: actions/checkout@v4
@@ -32,7 +34,7 @@ jobs:
           python -m pip install pygbag pygame-ce arabic-reshaper python-bidi
 
       - name: Build game
-        run: python -m pygbag --build .
+        run: python -m pygbag --build --ume_block=0 .
 
       - name: Upload website
         uses: actions/upload-pages-artifact@v3
@@ -42,8 +44,10 @@ jobs:
   deploy:
     environment:
       name: github-pages
+
     runs-on: ubuntu-latest
     needs: build
+
     steps:
       - name: Publish
         uses: actions/deploy-pages@v4
